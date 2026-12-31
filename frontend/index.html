@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIDSIGNAL | Business Intelligence</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #080d18;
+      color: #f1f5f9;
+    }
+    header {
+      padding: 22px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .logo { font-size: 25px; font-weight: bold; }
+    .logo span { color: #22d3ee; }
+    main {
+      max-width: 1050px;
+      margin: auto;
+      padding: 25px 18px;
+    }
+    .tag { color: #22d3ee; font-size: 12px; letter-spacing: 2px; }
+    h1 { font-size: 30px; margin-bottom: 8px; }
+    .muted { color: #94a3b8; line-height: 1.6; }
+    .search {
+      display: flex;
+      gap: 10px;
+      margin: 25px 0;
+    }
+    input {
+      min-width: 0;
+      flex: 1;
+      padding: 14px;
+      background: #111c2e;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      color: white;
+    }
+    button {
+      padding: 13px 18px;
+      background: #0891b2;
+      border: 0;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 25px 0;
+    }
+    .card, .opportunity {
+      background: #111c2e;
+      border: 1px solid #243247;
+      border-radius: 10px;
+      padding: 17px;
+    }
+    .number { font-size: 25px; font-weight: bold; }
+    .card small { color: #94a3b8; }
+    h2 { margin-top: 35px; font-size: 20px; }
+    .opportunity { margin: 12px 0; }
+    .status { color: #22d3ee; font-size: 12px; }
+    footer {
+      text-align: center;
+      color: #64748b;
+      padding: 30px;
+      font-size: 12px;
+    }
+    @media(max-width: 550px) {
+      .stats { grid-template-columns: 1fr; }
+      .search { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">BID<span>SIGNAL</span></div>
+  </header>
+
+  <main>
+    <div class="tag">INTELLIGENCE BEYOND INFORMATION</div>
+    <h1>Discover your next opportunity.</h1>
+    <p class="muted">
+      Automated procurement intelligence.
+      Smarter discovery. Better decisions.
+    </p>
+
+    <div class="search">
+      <input id="search" placeholder="Search opportunities or industries...">
+      <button onclick="searchTenders()">Search</button>
+    </div>
+
+    <div class="stats">
+      <div class="card">
+        <div class="number">—</div>
+        <small>Opportunities tracked</small>
+      </div>
+      <div class="card">
+        <div class="number">—</div>
+        <small>Potential matches</small>
+      </div>
+      <div class="card">
+        <div class="number">—</div>
+        <small>Countries monitored</small>
+      </div>
+    </div>
+
+    <h2>Opportunity intelligence</h2>
+    <div id="results">
+      <div class="opportunity">
+        <div class="status">DEMO INTERFACE</div>
+        <h3>Your opportunities will appear here.</h3>
+        <p class="muted">
+          Live procurement data will be connected
+          during the next development stage.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>BIDSIGNAL · Next-generation business intelligence</footer>
+
+  <script>
+    function searchTenders() {
+      const query = document.getElementById("search").value.trim();
+      const results = document.getElementById("results");
+
+      results.innerHTML = query
+        ? `<div class="opportunity">
+             <div class="status">SEARCH REQUEST</div>
+             <h3>${escapeHTML(query)}</h3>
+             <p class="muted">Live tender search is not connected yet.</p>
+           </div>`
+        : "<p class='muted'>Enter a search term first.</p>";
+    }
+
+    function escapeHTML(value) {
+      return value.replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+  </script>
+</body>
+</html>
