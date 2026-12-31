@@ -1,2 +1,2 @@
 # bitsignal-global
-BIDSIGNAL — Automated Business Intelligence Platform. Discover opportunities, analyse markets, and make smarter business decisions.
+“BIDSIGNAL is building next-generation automated intelligence to uncover opportunities, map markets, and turn complexity into clear decisions.
