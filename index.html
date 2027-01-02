@@ -127,18 +127,74 @@
   <footer>BIDSIGNAL · Next-generation business intelligence</footer>
 
   <script>
-    function searchTenders() {
-      const query = document.getElementById("search").value.trim();
-      const results = document.getElementById("results");
+    
+async function searchTenders() {
+  const query = document.getElementById("search").value.trim();
+  const results = document.getElementById("results");
 
-      results.innerHTML = query
-        ? `<div class="opportunity">
-             <div class="status">SEARCH REQUEST</div>
-             <h3>${escapeHTML(query)}</h3>
-             <p class="muted">Live tender search is not connected yet.</p>
-           </div>`
-        : "<p class='muted'>Enter a search term first.</p>";
+  if (query.length < 2) {
+    results.innerHTML = '<p class="muted">Enter at least 2 characters.</p>';
+    return;
+  }
+
+  results.innerHTML = '<p class="muted">Searching live TED opportunities...</p>';
+
+  try {
+    const response = await fetch(
+      "https://bidsignal-api.nexora-agency15.workers.dev/?q=" +
+      encodeURIComponent(query)
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Search failed.");
     }
+
+    const getText = value => {
+      if (typeof value === "string") return value;
+      if (value && typeof value === "object") {
+        return value.eng || Object.values(value)[0] || "";
+      }
+      return "";
+    };
+
+    if (!data.tenders || data.tenders.length === 0) {
+      results.innerHTML = '<p class="muted">No matching opportunities found.</p>';
+      return;
+    }
+
+    results.innerHTML = `
+      <p class="muted">${data.total} matching opportunities found. Showing ${data.returned}.</p>
+      ${data.tenders.map(tender => {
+        const title = getText(tender["title-proc"]) || "Tender opportunity";
+        const buyer = getText(tender["buyer-name"]) || "Buyer not specified";
+        const country = getText(tender["buyer-country"]) || "";
+        const date = tender["publication-date"] || "";
+        const link = tender.links?.MUL || "";
+
+        return `
+          <div class="opportunity">
+            <div class="status">LIVE TED OPPORTUNITY</div>
+            <h3>${escapeHTML(title)}</h3>
+            <p class="muted">Buyer: ${escapeHTML(buyer)}</p>
+            <p class="muted">Country: ${escapeHTML(country)}</p>
+            <p class="muted">Published: ${escapeHTML(date)}</p>
+            ${link ? `<a href="${escapeHTML(link)}" target="_blank" rel="noopener noreferrer">View original tender</a>` : ""}
+          </div>
+        `;
+      }).join("")}
+    `;
+
+  } catch (error) {
+    results.innerHTML = `
+      <div class="opportunity">
+        <div class="status">SEARCH ERROR</div>
+        <p>${escapeHTML(error.message)}</p>
+      </div>
+    `;
+  }
+}
 
     function escapeHTML(value) {
       return value.replace(/[&<>"']/g, char => ({
