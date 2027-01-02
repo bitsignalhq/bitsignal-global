@@ -152,12 +152,19 @@ async function searchTenders() {
     }
 
     const getText = value => {
-      if (typeof value === "string") return value;
-      if (value && typeof value === "object") {
-        return value.eng || Object.values(value)[0] || "";
-      }
-      return "";
-    };
+    if (typeof value === "string") return value;
+
+    if (Array.isArray(value)) {
+        return value.map(getText).filter(Boolean).join(", ");
+    }
+
+    if (value && typeof value === "object") {
+        const preferred = value.eng ?? Object.values(value)[0];
+        return getText(preferred);
+    }
+
+    return "";
+};
 
     if (!data.tenders || data.tenders.length === 0) {
       results.innerHTML = '<p class="muted">No matching opportunities found.</p>';
